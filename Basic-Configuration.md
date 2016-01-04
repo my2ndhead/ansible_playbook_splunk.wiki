@@ -118,27 +118,30 @@ Splunk Installation Configuration consists of different parts:
 ## Splunk Packages
 The Splunk Packages configuration is stored under `group_vars/all/splunk_packages` and has the following format (example):
 
-    ---
-    #####################################################################################################################
-    # Splunk Package Variables
-    #####################################################################################################################
+```yaml
+---
+#####################################################################################################################
+# Splunk Package Variables
+#####################################################################################################################
 
-    splunk_packages:
-      linux_64_rpm:
-        package:
-          version: 6.3.1
-          url: "http://download.splunk.com/products/splunk/releases/6.3.1/splunk/linux/splunk-6.3.1-f3e41e4b37b2-linux-2.6-x86_64.rpm"
-        package:
-          version: 6.3.2
-          url: "http://download.splunk.com/products/splunk/releases/6.3.2/splunk/linux/splunk-6.3.2-aaff59bb082c-linux-2.6-x86_64.rpm"
+splunk_packages:
+  linux_64_rpm:
+    package:
+      version: 6.3.1
+      url: "http://download.splunk.com/products/splunk/releases/6.3.1/splunk/linux/splunk-6.3.1-f3e41e4b37b2-linux-2.6-x86_64.rpm"
+    package:
+      version: 6.3.2
+      url: "http://download.splunk.com/products/splunk/releases/6.3.2/splunk/linux/splunk-6.3.2-aaff59bb082c-linux-2.6-x86_64.rpm"
 
-      linux_64_tgz:
-        package:
-          version: "6.3.1"
-          url: "http://download.splunk.com/products/splunk/releases/6.3.1/splunk/linux/splunk-6.3.1-f3e41e4b37b2-Linux-x86_64.tgz"
-        package:
-          version: "6.3.2"
-          url: "http://download.splunk.com/products/splunk/releases/6.3.1/splunk/linux/splunk-6.3.2-aaff59bb082c-Linux-x86_64.tgz"
+  linux_64_tgz:
+    package:
+      version: "6.3.1"
+      url: "http://download.splunk.com/products/splunk/releases/6.3.1/splunk/linux/splunk-6.3.1-f3e41e4b37b2-Linux-x86_64.tgz"
+    package:
+      version: "6.3.2"
+      url: "http://download.splunk.com/products/splunk/releases/6.3.1/splunk/linux/splunk-6.3.2-aaff59bb082c-Linux-x86_64.tgz"
+
+```
 
 ## Splunk Installation
 The Splunk Installation configuration is stored under `group_vars/all/splunk_installation` and has the following format (example):
