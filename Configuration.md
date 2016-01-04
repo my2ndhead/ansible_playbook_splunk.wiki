@@ -155,3 +155,28 @@ The Splunk Installation configuration is stored under `group_vars/all/splunk_ins
         port: "8089/tcp"
         port: "9997/tcp"
         port: "9888/tcp"
+
+Following settings are mandatory:
+### splunk_home_path
+The path where to install Splunk. Ignored when using rpm format
+### ssh_public_key
+The public key to be distributed to the Splunk Hosts. Used by ansible to connect to Splunk user.
+### package_format
+The Splunk package format. Either rpm or tgz.
+### package_file
+The name of the Splunk package
+### remote_package_temp_path
+The remote temporary path of the package
+### delete_package_after_install
+Delete the remote package after installation. Either true or false.
+### remote_app_temp_path
+The remote temporary path for apps
+### admin_password
+The admin password to deploy.
+
+### splunk_secret
+The Splunk Secret. Recommended to copy/paste from a temporary Splunk instance.
+
+Following settings are optional:
+###  firewalld_open_port
+If Firewalld is used (eg. CentOS/RedHat), the Ports to open.
