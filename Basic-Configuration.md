@@ -193,10 +193,12 @@ Delete the remote package after installation. Either true or false.
 ### remote_app_temp_path
 The remote temporary path for apps
 ### admin_password
-The admin password to deploy.
+The admin password to deploy (cleartext).
+_Note: You may want to use Ansible Vault to encrypt this variable file_
 
 ### splunk_secret
 The Splunk Secret. Recommended to copy/paste from a temporary Splunk instance.
+_Note: You may want to use Ansible Vault to encrypt this variable file_
 
 Following settings are optional:
 ###  firewalld_open_port
