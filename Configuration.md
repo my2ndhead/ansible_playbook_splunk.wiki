@@ -1,1 +1,4 @@
-This is the configuration documentation
+# Setting up Repository
+
+
+# Host Configuration
