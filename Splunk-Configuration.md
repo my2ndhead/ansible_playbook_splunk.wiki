@@ -231,7 +231,7 @@ splunk_server_conf:
     * Defaults to "origin:2,total:3"
     * Note: no spaces allowed between comma separated values
 
-    search_factor:  <positive integer>
+    search_factor: <positive integer>
     * Defaults to 2
 
     available_sites:
