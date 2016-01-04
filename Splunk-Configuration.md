@@ -228,7 +228,7 @@ splunk_server_conf:
     * Defaults to 3
 
     site_replication_factor: <comma-separated string>
-    * Defaults to "origin:2,total:3"
+    * Defaults to origin:2,total:3
     * Note: no spaces allowed between comma separated values
 
     search_factor: <positive integer>
