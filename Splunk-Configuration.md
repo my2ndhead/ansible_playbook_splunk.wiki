@@ -8,7 +8,7 @@ Let's say, a inputs.conf configuration has to be deployed to all search peers, a
 
 _Note: It is possible to overwrite configurations on a single host basis by using host_vars. Precedence of namespaced variable differs in Ansible by default. For further information, see [Ansible](http://docs.ansible.com/ansible/playbooks_variables.html#variable-examples) Documentation._
 
-Variable files reflect the configurations that will be written to the Splunk conf files. There is a different in syntax, as Splunk keeps configuration in INI-file format, while Ansible stores configurations in YAML format. Also, for advanced functionality, variables offer more functionality.
+Variable files reflect the configurations that will be written to the Splunk conf files. There is a different in syntax, as Splunk keeps configuration in INI-file format, while Ansible stores configurations in YAML format. Also, for advanced functionality, variables are often written in a different format.
 
 _Note: Not all Splunk INI configuration items are implemented. If an important item is missing, please open an Issue_
 
