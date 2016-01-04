@@ -5,7 +5,5 @@ There documentation is split into following chapters:
 * [Introduction](https://github.com/my2ndhead/ansible_splunk_playbook/wiki/Introduction)
 * [Installation](https://github.com/my2ndhead/ansible_splunk_playbook/wiki/Installation)
 * [Configuration](https://github.com/my2ndhead/ansible_splunk_playbook/wiki/Configuration)
-[Running Playbooks](https://github.com/my2ndhead/ansible_splunk_playbook/wiki/Running-Playbooks)
-
-
+* [Running Playbooks](https://github.com/my2ndhead/ansible_splunk_playbook/wiki/Running-Playbooks)
 
