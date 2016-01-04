@@ -23,14 +23,45 @@ For storing Splunk software packages, Apps, Distributed Search Keys, etc. a repo
 
 Under the playbook's group_vars/all directory create the configuration for the repository by creating a splunk_repository file with following content:
 
-`---`
-`#####################################################################################################################`
-`# Repository Variables`
-`#####################################################################################################################`
-`splunk_repository:`
-  `repository_root: /var/lib/splunk_repository`
-  `repository_owner: root`
-  `repository_group: root`
+    ---
+    #####################################################################################################################
+    # Repository Variables
+    #####################################################################################################################
+    splunk_repository:
+      repository_root: /var/lib/splunk_repository
+      repository_owner: root
+      repository_group: root
 
 
-The path and owner/group can be adjusted. The owner/group of the directory should be set to the user who runs the playbooks
+The path and owner/group can be adjusted. The owner/group of the directory should be set to the user who runs the playbooks.
+
+## Creating Repository
+A playbook `configure_repositry` has been provided to automatically create the repository. The playbook should be run as root or a user who is allowed to create/set permissions of the repository directory.
+
+    # ansible-playbook -i hosts configure_repository.yml
+
+    PLAY [repository] ************************************************************* 
+
+    GATHERING FACTS *************************************************************** 
+    ok: [localhost]
+
+    TASK: [Create repository root directory] ************************************** 
+    ok: [localhost]
+
+    TASK: [Create repository apps directory] ************************************** 
+    ok: [localhost]
+
+    TASK: [Create repository packages directory] ********************************** 
+    ok: [localhost]
+
+    TASK: [Create distServerKeys directory] *************************************** 
+    ok: [localhost]
+
+    TASK: [Set repository owner/group] ******************************************** 
+    ok: [localhost]
+
+    TASK: [Set repository directory mode] ***************************************** 
+    ok: [localhost]
+
+    PLAY RECAP ******************************************************************** 
+    localhost                  : ok=7    changed=0    unreachable=0    failed=0  
