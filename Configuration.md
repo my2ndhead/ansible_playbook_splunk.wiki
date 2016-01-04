@@ -1,4 +1,4 @@
-# Setting up Repository
+# Repository Setup
 
 
 # Host Configuration
