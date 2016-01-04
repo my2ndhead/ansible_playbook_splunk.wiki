@@ -8,5 +8,5 @@ There documentation is split into following chapters:
 * [Configuration](https://github.com/my2ndhead/ansible_splunk_playbook/wiki/Configuration)
 * [Running Playbooks](https://github.com/my2ndhead/ansible_splunk_playbook/wiki/Running-Playbooks)
 
-_Note: This is not an Ansible Guide, but only the guide for an Ansible Playbook. Please refer to the Ansible docs if you want to know how Ansible works._
+_Note: This is not an Ansible guide, but only the guide for an Ansible Playbook. Please refer to the Ansible docs if you want to know how Ansible works._
 
