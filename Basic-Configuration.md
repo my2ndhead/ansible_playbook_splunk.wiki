@@ -48,65 +48,65 @@ Heavyforwarder
 _Note: Currently only one instance of a Search Head Clusters and Indexer Clusters is supported. Therefore groups should not be renamed_
 
 A sample inventory file has been provided (hosts_production.template):
-```ini
-    [repository]
-    localhost       ansible_connection=local
+```apacheconf
+[repository]
+localhost       ansible_connection=local
 
-    [shcmember]
-    searchhead1.private.domain
-    searchhead2.private.domain
-    searchhead3.private.domain
+[shcmember]
+searchhead1.private.domain
+searchhead2.private.domain
+searchhead3.private.domain
 
-    [searchhead]
-    searchhead.private.domain
+[searchhead]
+searchhead.private.domain
 
-    [searchpeer]
+[searchpeer]
 
-    [peernode]
-    indexer1.private.domain
-    indexer2.private.domain
+[peernode]
+indexer1.private.domain
+indexer2.private.domain
 
-    [licensemaster]
-    licensemaster.private.domain
+[licensemaster]
+licensemaster.private.domain
 
-    [deployer]
-    deployer.private.domain
+[deployer]
+deployer.private.domain
 
-    [masternode]
-    masternode.private.domain
+[masternode]
+masternode.private.domain
 
-    [deploymentserver]
-    deploymentserver.private.domain
+[deploymentserver]
+deploymentserver.private.domain
 
-    [dmc]
-    dmc.private.domain
+[dmc]
+dmc.private.domain
 
-    [site0]
-    masternode.private.domain
-    dmc.private.domain
+[site0]
+masternode.private.domain
+dmc.private.domain
 
-    [site1]
-    searchhead1.private.domain
-    searchhead2.private.domain
-    indexer1.private.domain
+[site1]
+searchhead1.private.domain
+searchhead2.private.domain
+indexer1.private.domain
 
-    [site2]
-    searchhead3.private.domain
-    indexer2.private.domain
+[site2]
+searchhead3.private.domain
+indexer2.private.domain
 
-    [shcluster]
-    deployer.private.domain
-    searchhead1.private.domain
-    searchhead2.private.domain
-    searchhead3.private.domain
+[shcluster]
+deployer.private.domain
+searchhead1.private.domain
+searchhead2.private.domain
+searchhead3.private.domain
 
-    [cluster]
-    masternode.private.domain
-    indexer1.private.domain
-    indexer2.private.domain
+[cluster]
+masternode.private.domain
+indexer1.private.domain
+indexer2.private.domain
 
-    [heavyforwarder]
-    heavyforwarder1.private.domain
+[heavyforwarder]
+heavyforwarder1.private.domain
 ```
 
 # Splunk Installation Configuration
