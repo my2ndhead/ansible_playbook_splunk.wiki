@@ -1,6 +1,6 @@
 Ansible Playbook for Splunk configuration consists of different parts:
 
-* Inventory (Hosts)
+* [Inventory](https://github.com/my2ndhead/ansible_playbook_splunk/wiki/Configuration#inventory) (Hosts)
 * Splunk Installation Configuration
 * Splunk Roles
 * Splunk Applications
