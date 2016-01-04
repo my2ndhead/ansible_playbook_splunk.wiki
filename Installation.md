@@ -14,4 +14,5 @@ The Playbook fully supports Ansible Tower. Some steps slightly differ from the C
 
 * Install Ansible or Ansible Tower
 * Download current [release](https://github.com/my2ndhead/ansible_playbook_splunk/releases)
-* Install Playbook e.g. under /etc/ansible/playbooks/ansible_playbook_splunk or /etc/ansible/playbooks/ansible_playbook_splunk_prod
+* Install Playbook e.g. under 
+`/etc/ansible/playbooks/ansible_playbook_splunk or /etc/ansible/playbooks/ansible_playbook_splunk_prod`
