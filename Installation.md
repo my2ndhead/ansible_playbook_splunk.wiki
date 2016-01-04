@@ -36,7 +36,9 @@ Under the playbook's group_vars/all directory create the configuration for the r
 The path and owner/group can be adjusted. The owner/group of the directory should be set to the user who runs the playbooks.
 
 ## Creating the Repository
-A playbook `configure_repository.xml` has been provided to automatically create the repository. The playbook should be run as root or a user who is allowed to create/set permissions of the repository directory.
+A playbook `configure_repository.xml` has been provided to automatically create the repository. 
+
+_Note: The playbook should be run as root or a user who is allowed to create/set permissions of the repository directory._
 
 An initial `hosts` file is provided to define the repository host and connect to it locally.
 
