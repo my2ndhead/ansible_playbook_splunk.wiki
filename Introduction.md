@@ -1,0 +1,1 @@
+The Ansible Playbook for Splunk aims to help managing complex Splunk environments.
