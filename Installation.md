@@ -71,4 +71,4 @@ Run the playbook from the Ansible Playbook for Splunk root directory:
     localhost                  : ok=7    changed=0    unreachable=0    failed=0  
 
 
-After the initial installation proceed to the configuration chapter.
+After the initial installation proceed to the [configuration](https://github.com/my2ndhead/ansible_playbook_splunk/wiki/Configuration) chapter.
