@@ -16,10 +16,110 @@ _Note: Not all Splunk INI configuration items are implemented. If an important i
 
 ## distsearch.conf
 
+Sample distsearch.conf:
+
+```yaml
+---
+
+#####################################################################################################################
+# Configurations for Splunk distsearch.conf
+####################################################################################################################
+
+splunk_distsearch_conf:
+  distributedSearch:
+    servers: 
+       - "{{ groups['searchpeer'] }}"
+       - "{{ groups['peernode'] }}"
+       - "{{ groups['licensemaster'] }}"
+       - "{{ groups['masternode'] }}"
+       - "{{ groups['deploymentserver'] }}"
+       - "{{ groups['deployer'] }}"
+       - "{{ groups['shcmember'] }}"
+       - "{{ groups['heavyforwarder'] }}"
+```
+
+
 ## inputs.conf
+
+Sample inputs.conf:
+
+```yaml
+---
+
+#####################################################################################################################
+# Configurations for Splunk inputs.conf
+#####################################################################################################################
+
+splunk_inputs_conf:
+  splunktcp_ssl: 
+    port: 9997
+  SSL:
+    rootCA: $SPLUNK_HOME/etc/auth/cacert.pem
+    serverCert: $SPLUNK_HOME/etc/auth/server.pem
+    password: $1$2lO4zAA+GjIL
+```
+
 
 ## outputs.conf
 
-## server.conf
+Sample outputs.conf:
 
-##
+```yaml
+---
+
+#####################################################################################################################
+# Configurations for Splunk outputs.conf
+#####################################################################################################################
+
+splunk_outputs_conf:
+  tcpout:
+    defaultGroup: production
+    target_group: 
+      production:
+        useACK: true
+        indexerDiscovery: production
+        sslPassword: password
+        sslCertPath: $SPLUNK_HOME/etc/auth/server.pem
+        sslRootCAPath: $SPLUNK_HOME/etc/auth/ca.pem
+  indexer_discovery:
+    production:
+      pass4SymmKey: changeme
+      master_uri: dynamic
+
+```
+Sample server.conf:
+
+## server.conf
+```yaml
+---
+
+#####################################################################################################################
+# Configurations for Splunk server.conf
+#####################################################################################################################
+
+splunk_server_conf:
+  diskUsage:
+    minFreeSpace: 2000
+  license:
+    master_uri: dynamic
+  shclustering:
+    shcluster_label: production
+```
+
+## web.conf
+
+Sample web.conf:
+
+```yaml
+---
+
+#####################################################################################################################
+# Configurations for Splunk web.conf
+#####################################################################################################################
+
+splunk_web_conf:
+  settings:
+    enableSplunkWebSSL: 1
+    updateCheckerBaseURL: 0
+
+```
