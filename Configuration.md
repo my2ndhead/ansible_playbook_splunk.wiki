@@ -180,3 +180,16 @@ The Splunk Secret. Recommended to copy/paste from a temporary Splunk instance.
 Following settings are optional:
 ###  firewalld_open_port
 If Firewalld is used (eg. CentOS/RedHat), the Ports to open.
+
+# Splunk Configuration
+The Splunk Configuration definition file is stored under `group_vars/all/splunk_configuration` and has the following format (example):
+
+    ---
+
+    #####################################################################################################################
+    # General Conf Variables
+    #####################################################################################################################
+    splunk_conf_path: /opt/splunk/etc/system/local
+
+### splunk_conf_path
+The default path used for Splunk instance configuration
