@@ -48,7 +48,7 @@ Heavyforwarder
 _Note: Currently only one instance of a Search Head Clusters and Indexer Clusters is supported. Therefore groups should not be renamed_
 
 A sample inventory file has been provided (hosts_production.template):
-
+```ini
     [repository]
     localhost       ansible_connection=local
 
@@ -107,6 +107,7 @@ A sample inventory file has been provided (hosts_production.template):
 
     [heavyforwarder]
     heavyforwarder1.private.domain
+```
 
 # Splunk Installation Configuration
 Splunk Installation Configuration consists of different parts:
@@ -146,34 +147,35 @@ splunk_packages:
 ## Splunk Installation
 The Splunk Installation configuration is stored under `group_vars/all/splunk_installation` and has the following format (example):
 
-    ---
-    #####################################################################################################################
-    # Installation Variables
-    #####################################################################################################################
-    splunk_installation:
-      splunk_home_path: /opt/splunk
-      version: 6.3.1
-      ssh_public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCnC6DzjkQjCXTMRqEWELAeehSldjqAemn3NflE6NKQ/wp7ekO6krRxALTBp3sD4wllCw7IRFkVPDpII29PszGxc/JL53yV2RgYRhzSxdDG5FuTKhS5FKRuQuoPPj3Y8qm1ZBxk+9W3Z/BWP593lkgLQ1v4ykO68p53+QCLy4Up1+Noyw3sRwpgx12OzDcIvjzZ2s8DjmApwXg23YB/TVS7OWG1A4AVVUa4cKq7CXnbY/uVluUnI7jUeOW1bsLnrgCuSbInxEyGmG/tcEm/2PAp22arTjpOEBvUNjdIwy6/Dhx4679pKh+KATjHpkM+iNWmy/zkl28Iv798pt8k+Zf7 root@linuxmint"
+```yaml
+---
+#####################################################################################################################
+# Installation Variables
+#####################################################################################################################
+splunk_installation:
+  splunk_home_path: /opt/splunk
+  version: 6.3.1
+  ssh_public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCnC6DzjkQjCXTMRqEWELAeehSldjqAemn3NflE6NKQ/wp7ekO6krRxALTBp3sD4wllCw7IRFkVPDpII29PszGxc/JL53yV2RgYRhzSxdDG5FuTKhS5FKRuQuoPPj3Y8qm1ZBxk+9W3Z/BWP593lkgLQ1v4ykO68p53+QCLy4Up1+Noyw3sRwpgx12OzDcIvjzZ2s8DjmApwXg23YB/TVS7OWG1A4AVVUa4cKq7CXnbY/uVluUnI7jUeOW1bsLnrgCuSbInxEyGmG/tcEm/2PAp22arTjpOEBvUNjdIwy6/Dhx4679pKh+KATjHpkM+iNWmy/zkl28Iv798pt8k+Zf7 root@linuxmint"
 
-      package_format: rpm
-    # package_format: [rpm|tgz]
+  package_format: rpm
+# package_format: [rpm|tgz]
 
-      package_file: splunk-6.3.1-f3e41e4b37b2-linux-2.6-x86_64.rpm
-    # package_file: splunk-6.3.1-f3e41e4b37b2-Linux-x86_64.tgz
-      remote_package_temp_path: /tmp
-      delete_package_after_install: false
+  package_file: splunk-6.3.1-f3e41e4b37b2-linux-2.6-x86_64.rpm
+# package_file: splunk-6.3.1-f3e41e4b37b2-Linux-x86_64.tgz
+  remote_package_temp_path: /tmp
+  delete_package_after_install: false
+  remote_app_temp_path: /tmp
 
-      remote_app_temp_path: /tmp
+  admin_password: verysecret
 
-      admin_password: verysecret
-
-      splunk_secret: 9uaY9Z02G69pWDMd6lUQGRISmgoRllMloZTsUf3EN/aV4Tp2F5EZynoNYEyEakTrrFhnUrti/f23DdziWTGU6WGJkPnJ07uxYDByH0dLKMjWjpPGxeOZ5WHt3D3dF5qyryO27KBWJ3ZWBMfUow85cX/0RHRIQv3C28q8R7m17YUVhsv6b8CVfG/kWIVqTdpcR.jElzKYv75X2GdRgvLyBDWLC7KplnOgmaiZ0bfpaNlEV.Yp4acowkHqH4USRb
+  splunk_secret: 9uaY9Z02G69pWDMd6lUQGRISmgoRllMloZTsUf3EN/aV4Tp2F5EZynoNYEyEakTrrFhnUrti/f23DdziWTGU6WGJkPnJ07uxYDByH0dLKMjWjpPGxeOZ5WHt3D3dF5qyryO27KBWJ3ZWBMfUow85cX/0RHRIQv3C28q8R7m17YUVhsv6b8CVfG/kWIVqTdpcR.jElzKYv75X2GdRgvLyBDWLC7KplnOgmaiZ0bfpaNlEV.Yp4acowkHqH4USRb
   
-      firewalld_open_port:
-        port: "8000/tcp"
-        port: "8089/tcp"
-        port: "9997/tcp"
-        port: "9888/tcp"
+  firewalld_open_port:
+    port: "8000/tcp"
+    port: "8089/tcp"
+    port: "9997/tcp"
+    port: "9888/tcp"
+```
 
 Following settings are mandatory:
 ### splunk_home_path
@@ -203,12 +205,14 @@ If Firewalld is used (eg. CentOS/RedHat), the Ports to open.
 # Splunk Configuration
 The Splunk Configuration definition file is stored under `group_vars/all/splunk_configuration` and has the following format (example):
 
-    ---
+```yaml
+---
 
-    #####################################################################################################################
-    # General Conf Variables
-    #####################################################################################################################
-    splunk_conf_path: /opt/splunk/etc/system/local
+#####################################################################################################################
+# General Conf Variables
+#####################################################################################################################
+splunk_conf_path: /opt/splunk/etc/system/local
+```
 
 ### splunk_conf_path
 The default path used for Splunk instance configuration
