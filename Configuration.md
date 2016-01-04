@@ -13,20 +13,20 @@ Before configurations can be deployed, an inventory has to be set up. The invent
 Splunk systems are grouped by functionality. Group Naming follows [Splexicon](https://docs.splunk.com/Splexicon) definitons with some extensions.
 
 * repository: The node containing the playbook repository
-* shcmember: Search Head Cluster Members
+* shcmember: Search Head Cluster Members (Mandatory when shclustering is used)
 * searchhead: Standalone-Searchhead
 * searchpeer: Non-clustered search peers
 * peernode: Clustered search peers
 * licensemaster: License Master
-* deployer: Search Head Cluster Deployer
-* masternode: Indexer Cluster Masternode
+* deployer: Search Head Cluster Deployer (Mandatory when shclustering is used)
+* masternode: Indexer Cluster Masternode (Mandatory when clustering is used)
 * deploymentserver. Deployment Server
 * dmc: Distributed Management Console
-* site0: Hosts in site0
-* site1: Hosts in site1
-* site2: Hosts in site2
-* shcluster: All members of a Search Head Cluster
-* cluster: All members of an Indexer Cluster
+* site0: Hosts in site0 (Mandatory when clustering/shclustering is used)
+* site1: Hosts in site1 (Mandatory when clustering/shclustering is used)
+* site2: Hosts in site2 (Mandatory when clustering/shclustering is used)
+* shcluster: All members of a Search Head Cluster (Mandatory when shclustering is used)
+* cluster: All members of an Indexer Cluster (Mandatory when clustering is used)
 * heavyforwarder: Heavyforwarder
 
 _Note: Currently only one instance of a Search Head Clusters and Indexer Clusters is supported. Therefore groups should not be renamed_
