@@ -42,6 +42,10 @@ _Note: The playbook should be run as root or a user who is allowed to create/set
 
 An initial `hosts` file is provided to define the repository host and connect to it locally.
 
+    hosts:
+    [repository]
+    localhost       ansible_connection=local
+
 Run the playbook from the Ansible Playbook for Splunk root directory:
 
     # ansible-playbook -i hosts configure_repository.yml
