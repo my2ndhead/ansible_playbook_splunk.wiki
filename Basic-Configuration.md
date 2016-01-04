@@ -48,7 +48,7 @@ Heavyforwarder
 _Note: Currently only one instance of a Search Head Clusters and Indexer Clusters is supported. Therefore groups should not be renamed_
 
 A sample inventory file has been provided (hosts_production.template):
-```apacheconf
+```ini
 [repository]
 localhost       ansible_connection=local
 
