@@ -1,4 +1,4 @@
-Welcome to the Ansible Splunk Playbook wiki!
+Welcome to the Ansible Playbook for Splunk wiki!
 
 There documentation is split into following chapters:
 
