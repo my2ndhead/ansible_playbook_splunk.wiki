@@ -38,7 +38,7 @@ The path and owner/group can be adjusted. The owner/group of the directory shoul
 ## Creating Repository
 A playbook `configure_repositry` has been provided to automatically create the repository. The playbook should be run as root or a user who is allowed to create/set permissions of the repository directory.
 
-    # **ansible-playbook -i hosts configure_repository.yml**
+    # ansible-playbook -i hosts configure_repository.yml
 
     PLAY [repository] ************************************************************* 
 
