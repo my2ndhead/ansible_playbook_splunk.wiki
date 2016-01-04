@@ -1,8 +1,8 @@
 Welcome to the Ansible Splunk Playbook wiki!
 
-There are a few important sub-pages we'd like to highlight:
+There documentation is split into following chapters:
 
-[Introduction](https://github.com/my2ndhead/ansible_splunk_playbook/wiki/Introduction)
+* [Introduction](https://github.com/my2ndhead/ansible_splunk_playbook/wiki/Introduction)
 
 
 
