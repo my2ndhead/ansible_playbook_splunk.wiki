@@ -41,7 +41,7 @@ splunk_distsearch_conf:
 
 ## inputs.conf
 
-### inputs.conf.spec:
+### inputs_conf.spec:
 
 ```yaml
 ############################################
@@ -93,7 +93,7 @@ splunk_inputs_conf:
 
 
 ## outputs.conf
-### outputs.conf.spec:
+### outputs_conf.spec:
 
 ```yaml
 ############################################
@@ -182,7 +182,7 @@ splunk_outputs_conf:
 ```
 
 ## server.conf
-### server.conf.spec
+### server_conf.spec
 ```yaml
 ############################################
 #
