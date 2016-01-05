@@ -23,15 +23,16 @@ For storing Splunk software packages, Apps, Distributed Search Keys, etc. a repo
 
 Under the playbook's group_vars/all directory create the configuration for the repository by creating a splunk_repository file with following content:
 
-    ---
-    #####################################################################################################################
-    # Repository Variables
-    #####################################################################################################################
-    splunk_repository:
-      repository_root: /var/lib/splunk_repository
-      repository_owner: root
-      repository_group: root
-
+```yaml
+---
+#####################################################################################################################
+# Repository Variables
+#####################################################################################################################
+splunk_repository:
+  repository_root: /var/lib/splunk_repository
+  repository_owner: root
+  repository_group: root
+```
 
 The path and owner/group can be adjusted. The owner/group of the directory should be set to the user who runs the playbooks.
 
