@@ -406,3 +406,6 @@ splunk_web_conf:
     updateCheckerBaseURL: 0
 
 ```
+
+### More Samples
+More samples can be found under [README/templates/group_vars](https://github.com/my2ndhead/ansible_playbook_splunk/tree/master/README/templates/group_vars)
