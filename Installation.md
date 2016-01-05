@@ -30,8 +30,8 @@ Under the playbook's group_vars/all directory create the configuration for the r
 #####################################################################################################################
 splunk_repository:
   repository_root: /var/lib/splunk_repository
-  repository_owner: root
-  repository_group: root
+  repository_owner: splunk
+  repository_group: splunk
 ```
 
 The path and owner/group can be adjusted. The owner/group of the directory should be set to the user who runs the playbooks.
