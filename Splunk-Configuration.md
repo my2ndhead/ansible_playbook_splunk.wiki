@@ -1,7 +1,7 @@
 
 # Introduction
 
-Splunk configuration is typically done on an inventory group basis.
+Splunk configuration is done on an inventory group basis.
 
 For each inventory group there is a group_vars directory that accepts variable files. The variable files have a one-to-one relation to Splunk configuration files (.conf).
 
