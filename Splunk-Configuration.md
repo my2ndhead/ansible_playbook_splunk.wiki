@@ -12,7 +12,7 @@ Variable files reflect the configurations that will be written to the Splunk con
 
 _Note: Not all Splunk INI configuration items are implemented. If an important item is missing, please open an Issue_
 
-# Configuration Files
+# Configuration Files (Specifications)
 
 ## distsearch_conf.spec:
 
@@ -36,28 +36,6 @@ splunk_distsearch_conf:
     - "{{ groups['<groupnameN>'] }}"
    * List of inventory groups used for distributed search
 ```
-### Sample distsearch.conf:
-
-```yaml
----
-
-#####################################################################################################################
-# Configurations for Splunk distsearch.conf
-####################################################################################################################
-
-splunk_distsearch_conf:
-  distributedSearch:
-    servers: 
-       - "{{ groups['searchpeer'] }}"
-       - "{{ groups['peernode'] }}"
-       - "{{ groups['licensemaster'] }}"
-       - "{{ groups['masternode'] }}"
-       - "{{ groups['deploymentserver'] }}"
-       - "{{ groups['deployer'] }}"
-       - "{{ groups['shcmember'] }}"
-       - "{{ groups['heavyforwarder'] }}"
-```
-
 
 ## inputs.conf
 
@@ -92,26 +70,6 @@ splunk_inputs_conf:
     * Encrypted password
 
 ```
-
-### Sample inputs.conf:
-
-```yaml
----
-
-#####################################################################################################################
-# Configurations for Splunk inputs.conf
-#####################################################################################################################
-
-splunk_inputs_conf:
-  splunktcp_ssl: 
-    port: 9997
-  SSL:
-    rootCA: $SPLUNK_HOME/etc/auth/cacert.pem
-    serverCert: $SPLUNK_HOME/etc/auth/server.pem
-    password: $1$2lO4zAA+GjIL
-```
-
-
 ## outputs.conf
 ### outputs_conf.spec:
 
@@ -175,31 +133,6 @@ splunk_outputs_conf:
       * No default value
 ```
 
-### Sample outputs.conf:
-
-```yaml
----
-
-#####################################################################################################################
-# Configurations for Splunk outputs.conf
-#####################################################################################################################
-
-splunk_outputs_conf:
-  tcpout:
-    defaultGroup: production
-    target_group: 
-      production:
-        useACK: true
-        indexerDiscovery: production
-        sslPassword: password
-        sslCertPath: $SPLUNK_HOME/etc/auth/server.pem
-        sslRootCAPath: $SPLUNK_HOME/etc/auth/ca.pem
-  indexer_discovery:
-    production:
-      pass4SymmKey: changeme
-      master_uri: dynamic
-
-```
 
 ## server.conf
 ### server_conf.spec
@@ -328,34 +261,6 @@ splunk_server_conf:
 
 ```
 
-### Sample server.conf
-```yaml
----
-
-#####################################################################################################################
-# Configurations for Splunk server.conf
-####################################################################################################################
-
-splunk_server_conf:
-  diskUsage:
-    minFreeSpace: 2000
-  license:
-    master_uri: dynamic
-  clustering:
-    mode: searchhead
-    master_uri: dynamic
-  shclustering:
-    shcluster_label: production
-    mgmt_uri: dynamic
-    conf_deploy_fetch_url: dynamic
-    id: 6D1F6C76-3370-40BA-98F3-2C16AEEF24F1
-  replication_port_ssl:
-    port: 9888
-    rootCA: $SPLUNK_HOME/etc/auth/cacert.pem
-    serverCert: $SPLUNK_HOME/etc/auth/server.pem
-    password: $1$2lO4zAA+GjI
-```
-
 ## web.conf
 
 ### web_conf_spec:
@@ -391,7 +296,102 @@ splunk_web_conf:
     * Defaults to http://quickdraw.Splunk.com/js/
 ```
 
-Sample web.conf:
+# Configuration Files (Samples)
+
+### Sample distsearch.conf:
+
+```yaml
+---
+
+#####################################################################################################################
+# Configurations for Splunk distsearch.conf
+####################################################################################################################
+
+splunk_distsearch_conf:
+  distributedSearch:
+    servers: 
+       - "{{ groups['searchpeer'] }}"
+       - "{{ groups['peernode'] }}"
+       - "{{ groups['licensemaster'] }}"
+       - "{{ groups['masternode'] }}"
+       - "{{ groups['deploymentserver'] }}"
+       - "{{ groups['deployer'] }}"
+       - "{{ groups['shcmember'] }}"
+       - "{{ groups['heavyforwarder'] }}"
+```
+
+### Sample inputs.conf:
+
+```yaml
+---
+
+#####################################################################################################################
+# Configurations for Splunk inputs.conf
+#####################################################################################################################
+
+splunk_inputs_conf:
+  splunktcp_ssl: 
+    port: 9997
+  SSL:
+    rootCA: $SPLUNK_HOME/etc/auth/cacert.pem
+    serverCert: $SPLUNK_HOME/etc/auth/server.pem
+    password: $1$2lO4zAA+GjIL
+```
+
+### Sample outputs.conf:
+
+```yaml
+---
+
+#####################################################################################################################
+# Configurations for Splunk outputs.conf
+#####################################################################################################################
+
+splunk_outputs_conf:
+  tcpout:
+    defaultGroup: production
+    target_group: 
+      production:
+        useACK: true
+        indexerDiscovery: production
+        sslPassword: password
+        sslCertPath: $SPLUNK_HOME/etc/auth/server.pem
+        sslRootCAPath: $SPLUNK_HOME/etc/auth/ca.pem
+  indexer_discovery:
+    production:
+      pass4SymmKey: changeme
+      master_uri: dynamic
+
+```
+
+### Sample server.conf
+```yaml
+---
+
+#####################################################################################################################
+# Configurations for Splunk server.conf
+####################################################################################################################
+
+splunk_server_conf:
+  diskUsage:
+    minFreeSpace: 2000
+  license:
+    master_uri: dynamic
+  clustering:
+    mode: searchhead
+    master_uri: dynamic
+  shclustering:
+    shcluster_label: production
+    mgmt_uri: dynamic
+    conf_deploy_fetch_url: dynamic
+    id: 6D1F6C76-3370-40BA-98F3-2C16AEEF24F1
+  replication_port_ssl:
+    port: 9888
+    rootCA: $SPLUNK_HOME/etc/auth/cacert.pem
+    serverCert: $SPLUNK_HOME/etc/auth/server.pem
+    password: $1$2lO4zAA+GjI
+```
+### Sample web.conf:
 
 ```yaml
 ---
