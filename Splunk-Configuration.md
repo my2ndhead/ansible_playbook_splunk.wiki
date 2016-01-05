@@ -261,6 +261,9 @@ splunk_server_conf:
 
 ```
 
+### Specification Files
+All specification files are also located under [README/spec](https://github.com/my2ndhead/ansible_playbook_splunk/tree/master/README/spec)
+
 ## web.conf
 
 ### web_conf_spec:
