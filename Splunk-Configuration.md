@@ -11,7 +11,7 @@ _Note: It is possible to overwrite configurations on a single host basis by usin
 
 Variable files reflect the configurations that will be written to the Splunk conf files. There is a different in syntax, as Splunk keeps configuration in INI-file format, while Ansible stores configurations in YAML format. Also, for advanced functionality, variables are often written in a different format.
 
-_Note: Not all Splunk INI configuration items are implemented. If an important item is missing, please open an Issue_
+_Note: Not all Splunk INI configuration items are implemented. If an important item is missing, please open an [Issue](https://github.com/my2ndhead/ansible_playbook_splunk/issues)_
 
 # Configuration Files (Specifications)
 
