@@ -289,6 +289,6 @@ splunk_conf_path: /opt/splunk/etc/system/local
 
 # Sample Configurations
 
-The README/templates [README/templates] (https://github.com/my2ndhead/ansible_playbook_splunk/tree/master/README/templates/group_vars) directory contains example configuration to set up a full-blown multisite cluster/shcluster environment.
+The README/templates [README/templates] (https://github.com/my2ndhead/ansible_playbook_splunk/tree/master/README/templates/group_vars) directory contains example configurations to set up a full-blown multisite cluster/shcluster environment.
 
 The configs can be taken as a starting point.
