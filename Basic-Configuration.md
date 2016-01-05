@@ -139,7 +139,7 @@ splunk_packages:
     * List of packages
 ```
 
-### Sample splunk_packages:
+### Sample splunk_packages File:
 
 ```yaml
 ---
@@ -231,7 +231,7 @@ splunk_installation:
   * List of ports to open, if firewalld is used.
 ```
 
-### Sample splunk_installation
+### Sample splunk_installation File
 
 ```yaml
 ---
@@ -274,8 +274,8 @@ The Splunk Configuration definition file is stored under `group_vars/all/splunk_
 
 splunk_conf_path: <path>
 * Path, where to write configuration items. Typically /opt/splunk/etc/system/local```
-
-### splunk_installation Sample
+```
+### Sample splunk_installation File
 
 
 ```yaml
