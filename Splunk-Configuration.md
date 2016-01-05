@@ -14,6 +14,9 @@ _Note: Not all Splunk INI configuration items are implemented. If an important i
 
 # Configuration Files (Specifications)
 
+## Specification Files
+All specification files are located under [README/spec](https://github.com/my2ndhead/ansible_playbook_splunk/tree/master/README/spec)
+
 ## distsearch_conf.spec:
 
 ```yaml
@@ -36,10 +39,7 @@ splunk_distsearch_conf:
     - "{{ groups['<groupnameN>'] }}"
    * List of inventory groups used for distributed search
 ```
-
-## inputs.conf
-
-### inputs_conf.spec:
+## inputs_conf.spec:
 
 ```yaml
 ############################################
@@ -70,8 +70,7 @@ splunk_inputs_conf:
     * Encrypted password
 
 ```
-## outputs.conf
-### outputs_conf.spec:
+## outputs_conf.spec:
 
 ```yaml
 ############################################
@@ -132,10 +131,7 @@ splunk_outputs_conf:
       * Cluster Master URI
       * No default value
 ```
-
-
-## server.conf
-### server_conf.spec
+## server_conf.spec
 ```yaml
 ############################################
 #
@@ -260,13 +256,7 @@ splunk_server_conf:
     * This specifies the label of the search head cluster
 
 ```
-
-### Specification Files
-All specification files are also located under [README/spec](https://github.com/my2ndhead/ansible_playbook_splunk/tree/master/README/spec)
-
-## web.conf
-
-### web_conf_spec:
+## web_conf_spec:
 ```yaml
 ############################################
 #
@@ -301,7 +291,7 @@ splunk_web_conf:
 
 # Configuration Files (Samples)
 
-### Sample distsearch.conf:
+## Sample distsearch.conf:
 
 ```yaml
 ---
@@ -323,7 +313,7 @@ splunk_distsearch_conf:
        - "{{ groups['heavyforwarder'] }}"
 ```
 
-### Sample inputs.conf:
+## Sample inputs.conf:
 
 ```yaml
 ---
@@ -341,7 +331,7 @@ splunk_inputs_conf:
     password: $1$2lO4zAA+GjIL
 ```
 
-### Sample outputs.conf:
+## Sample outputs.conf:
 
 ```yaml
 ---
@@ -367,7 +357,7 @@ splunk_outputs_conf:
 
 ```
 
-### Sample server.conf
+## Sample server.conf
 ```yaml
 ---
 
@@ -394,7 +384,7 @@ splunk_server_conf:
     serverCert: $SPLUNK_HOME/etc/auth/server.pem
     password: $1$2lO4zAA+GjI
 ```
-### Sample web.conf:
+## Sample web.conf:
 
 ```yaml
 ---
@@ -410,5 +400,5 @@ splunk_web_conf:
 
 ```
 
-### More Samples
+## More Samples
 More samples can be found under [README/templates/group_vars](https://github.com/my2ndhead/ansible_playbook_splunk/tree/master/README/templates/group_vars)
