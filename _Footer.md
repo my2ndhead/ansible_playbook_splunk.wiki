@@ -1,0 +1,1 @@
+Ansible Playbook for Splunk (c) Mika Borner
