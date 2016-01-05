@@ -42,39 +42,43 @@ _Note: The playbook should be run as root or a user who is allowed to create/set
 
 An initial `hosts` file is provided to define the repository host and connect to it locally.
 
-    hosts:
-    [repository]
-    localhost       ansible_connection=local
+hosts:
+
+```ini
+[repository]
+localhost       ansible_connection=local
+```
 
 Run the playbook from the Ansible Playbook for Splunk root directory:
 
-    # ansible-playbook -i hosts configure_repository.yml
+```
+# ansible-playbook -i hosts configure_repository.yml
 
-    PLAY [repository] ************************************************************* 
+PLAY [repository] ************************************************************* 
 
-    GATHERING FACTS *************************************************************** 
-    ok: [localhost]
+GATHERING FACTS *************************************************************** 
+ok: [localhost]
 
-    TASK: [Create repository root directory] ************************************** 
-    ok: [localhost]
+TASK: [Create repository root directory] ************************************** 
+ok: [localhost]
 
-    TASK: [Create repository apps directory] ************************************** 
-    ok: [localhost]
+TASK: [Create repository apps directory] ************************************** 
+ok: [localhost]
 
-    TASK: [Create repository packages directory] ********************************** 
-    ok: [localhost]
+TASK: [Create repository packages directory] ********************************** 
+ok: [localhost]
 
-    TASK: [Create distServerKeys directory] *************************************** 
-    ok: [localhost]
+TASK: [Create distServerKeys directory] *************************************** 
+ok: [localhost]
 
-    TASK: [Set repository owner/group] ******************************************** 
-    ok: [localhost]
+TASK: [Set repository owner/group] ******************************************** 
+ok: [localhost]
 
-    TASK: [Set repository directory mode] ***************************************** 
-    ok: [localhost]
+TASK: [Set repository directory mode] ***************************************** 
+ok: [localhost]
 
-    PLAY RECAP ******************************************************************** 
-    localhost                  : ok=7    changed=0    unreachable=0    failed=0  
-
+PLAY RECAP ******************************************************************** 
+localhost                  : ok=7    changed=0    unreachable=0    failed=0  
+```
 
 After the initial installation proceed to the [configuration](https://github.com/my2ndhead/ansible_playbook_splunk/wiki/Configuration) chapter.
