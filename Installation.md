@@ -82,4 +82,4 @@ PLAY RECAP ********************************************************************
 localhost                  : ok=7    changed=0    unreachable=0    failed=0  
 ```
 
-After the initial installation proceed to the [configuration](https://github.com/my2ndhead/ansible_playbook_splunk/wiki/Configuration) chapter.
+After the initial installation proceed to the [Basic Configuration](https://github.com/my2ndhead/ansible_playbook_splunk/wiki/Basic-Configuration) chapter.
