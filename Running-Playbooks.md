@@ -2,6 +2,7 @@ How to Run Playbooks
 
 # Setup Repository
 
-```yaml
+```shell
 # ansible-playbook -i hosts configure_repository.yml
+$ test
 ```
