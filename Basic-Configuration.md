@@ -12,38 +12,24 @@ Before configurations can be deployed, an inventory has to be set up. The invent
 ## Group Naming
 Splunk systems are grouped by functionality. Group Naming follows [Splexicon](https://docs.splunk.com/Splexicon) definitons with some extensions.
 
-### repository
-The node containing the playbook repository
-###  shcmember
-Search Head Cluster Members (Mandatory when shclustering is used)
-###  searchhead
-Standalone-Searchhead
-###  searchpeer
-Non-clustered search peers
-###  peernode
-Clustered search peers
-###  licensemaster
-License Master
-###  deployer
-Search Head Cluster Deployer (Mandatory when shclustering is used)
-###  masternode
-Indexer Cluster Masternode (Mandatory when clustering is used)
-###  deploymentserver
-Deployment Server
-###  dmc
-Distributed Management Console
-###  site0
-Hosts in site0 (Mandatory when clustering/shclustering is used)
-###  site1
-Hosts in site1 (Mandatory when clustering/shclustering is used)
-###  site2
-Hosts in site2 (Mandatory when clustering/shclustering is used)
-###  shcluster
-All members of a Search Head Cluster (Mandatory when shclustering is used)
-###  cluster
-All members of an Indexer Cluster (Mandatory when clustering is used)
-###  heavyforwarder
-Heavyforwarder
+| Group Name | Description | Mandatory |
+| ------------- |-------------|-------------|
+| repository | The node containing the playbook repository | Yes |
+| shcmember | Search Head Cluster Members | Yes, when shclustering is used |
+| searchhead | Standalone-Searchhead | No | 
+| searchpeer | Non-clustered search peers | No |
+| peernode | Clustered search peers | No |
+|  licensemaster | License Master | Yes |
+| deployer | Search Head Cluster Deployer | Yes, when shclustering is used |
+| masternode | Indexer Cluster Masternode | Yes, when clustering is used |
+| deploymentserver | Deployment Server | No |
+| dmc | Distributed Management Console | No |
+| site0 | Hosts in site0 | Yes, when multi-site clustering/shclustering is used |
+| site1 | Hosts in site1 | Yes, when multi-site clustering/shclustering is used |
+| site1 | Hosts in site1 | Yes, when multi-site clustering/shclustering is used |
+| shcluster | All members of a Search Head Cluster| Yes, when shclustering is used |
+| cluster | All members of an Indexer Cluster| Yes, when clustering is used |
+| heavyforwarder | Heavyforwarders  | No |
 
 _Note: Currently only one instance of a Search Head Clusters and Indexer Clusters is supported. Therefore groups should not be renamed_
 
@@ -117,7 +103,43 @@ Splunk Installation Configuration consists of different parts:
 * Splunk Configuration: Splunk Configuration Information
 
 ## Splunk Packages
-The Splunk Packages configuration is stored under `group_vars/all/splunk_packages` and has the following format (example):
+The Splunk Packages configuration is stored under `group_vars/all/splunk_packages` and has the following format:
+
+### splunk_packages.spec:
+```yaml
+########################################################
+#
+# Possible values for all/splunk_packages group_vars
+#
+########################################################
+
+splunk_packages:
+  linux_64_rpm:
+  * 64-bit Linux RPM Packages
+  * Optional
+    package:
+      version: <version>
+      * Version Number
+      url: <url>
+      * Package Source URL
+    package:
+    ...
+    * List of packages
+
+  linux_64_tgz:
+  * 64-bit Linux TGZ Packages
+  * Optional
+    package:
+      version: <version>
+      * Version Number
+      url: <url>
+      * Package Source URL
+    package:
+    ...
+    * List of packages
+```
+
+### Sample splunk_packages:
 
 ```yaml
 ---
@@ -145,7 +167,71 @@ splunk_packages:
 ```
 
 ## Splunk Installation
-The Splunk Installation configuration is stored under `group_vars/all/splunk_installation` and has the following format (example):
+The Splunk Installation configuration is stored under `group_vars/all/splunk_installation` and has the following format:
+
+### splunk_installation.spec:
+```yaml
+########################################################
+#
+# Possible values for all/splunk_installation group_vars
+#
+########################################################
+
+splunk_installation:
+  splunk_home_path: 
+  * Mandatory
+  * Typically /opt/splunk
+
+  version: <version>
+  * Optional / Not used yet
+  * Version number to be installed
+
+  ssh_public_key: <string>
+  * Optional
+  * The SSH public key Ansible uses to connect to Splunk hosts
+
+  package_format: [rpm|tgz]
+  * Mandatory
+  * The package format used to install Splunk
+
+  package_file: <filename> 
+  * Mandatory
+  * The file name of the Splunk package. Files has to exist in <splunk_repository>/packages
+
+  remote_package_temp_path: <path>
+  * Mandatory
+  * The path where Ansible copies the Splunk package to
+  * Typcially /tmp
+
+  delete_package_after_install: <boolean>
+  * Mandatory
+  * Should the remote Splunk Packages be deleted after installation
+
+  remote_app_temp_path: <path>
+  * Mandatory
+  * The path where Ansible copies the apps to
+  * Typically /tmp
+ 
+  admin_password: <string>
+  * Mandatory
+  * The Splunk admin password in cleartext
+  * Use Ansible Vault to keep this protected
+
+  splunk_secret: <string>
+  * Mandatory
+  * The splunk.secret in cleartext
+  * Use Ansible Vault to keep this protected
+  
+  firewalld_open_port:
+    port: "<portnumber1>/tcp"
+    port: "<portnumber2>/tcp"
+    ... 
+    port: "<portnumberN>/tcp"
+  * Optional
+  * List of ports to open, if firewalld is used.
+```
+
+### Sample splunk_installation
 
 ```yaml
 ---
@@ -158,10 +244,8 @@ splunk_installation:
   ssh_public_key: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCnC6DzjkQjCXTMRqEWELAeehSldjqAemn3NflE6NKQ/wp7ekO6krRxALTBp3sD4wllCw7IRFkVPDpII29PszGxc/JL53yV2RgYRhzSxdDG5FuTKhS5FKRuQuoPPj3Y8qm1ZBxk+9W3Z/BWP593lkgLQ1v4ykO68p53+QCLy4Up1+Noyw3sRwpgx12OzDcIvjzZ2s8DjmApwXg23YB/TVS7OWG1A4AVVUa4cKq7CXnbY/uVluUnI7jUeOW1bsLnrgCuSbInxEyGmG/tcEm/2PAp22arTjpOEBvUNjdIwy6/Dhx4679pKh+KATjHpkM+iNWmy/zkl28Iv798pt8k+Zf7 root@linuxmint"
 
   package_format: rpm
-# package_format: [rpm|tgz]
 
   package_file: splunk-6.3.1-f3e41e4b37b2-linux-2.6-x86_64.rpm
-# package_file: splunk-6.3.1-f3e41e4b37b2-Linux-x86_64.tgz
   remote_package_temp_path: /tmp
   delete_package_after_install: false
   remote_app_temp_path: /tmp
@@ -177,35 +261,22 @@ splunk_installation:
     port: "9888/tcp"
 ```
 
-Following settings are mandatory:
-### splunk_home_path
-The path where to install Splunk. Ignored when using rpm format
-### ssh_public_key
-The public key to be distributed to the Splunk Hosts. Used by ansible to connect to Splunk user.
-### package_format
-The Splunk package format. Either rpm or tgz.
-### package_file
-The name of the Splunk package
-### remote_package_temp_path
-The remote temporary path of the package
-### delete_package_after_install
-Delete the remote package after installation. Either true or false.
-### remote_app_temp_path
-The remote temporary path for apps
-### admin_password
-The admin password to deploy (cleartext).
-_Note: You may want to use Ansible Vault to encrypt this variable file_
+## Splunk Configuration
+The Splunk Configuration definition file is stored under `group_vars/all/splunk_configuration` and has the following format:
 
-### splunk_secret
-The Splunk Secret. Recommended to copy/paste from a temporary Splunk instance.
-_Note: You may want to use Ansible Vault to encrypt this variable file_
+### splunk_installation.spec:
+```yaml
+#########################################################
+#
+# Possible values for all/splunk_configuration group_vars
+#
+#########################################################
 
-Following settings are optional:
-###  firewalld_open_port
-If Firewalld is used (eg. CentOS/RedHat), the Ports to open.
+splunk_conf_path: <path>
+* Path, where to write configuration items. Typically /opt/splunk/etc/system/local```
 
-# Splunk Configuration
-The Splunk Configuration definition file is stored under `group_vars/all/splunk_configuration` and has the following format (example):
+### splunk_installation Sample
+
 
 ```yaml
 ---
@@ -215,6 +286,3 @@ The Splunk Configuration definition file is stored under `group_vars/all/splunk_
 #####################################################################################################################
 splunk_conf_path: /opt/splunk/etc/system/local
 ```
-
-### splunk_conf_path
-The default path used for Splunk instance configuration
