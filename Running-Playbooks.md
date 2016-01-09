@@ -23,61 +23,61 @@ $ ansible-playbook -i hosts --limit <hostname> install_splunk.yml
 ```
 _Note: Installation of Splunk requires remote root rights. It maybe necessary to specify e.g. --become-method_
 
-# Deploy Configuration
+# Deploy Configuration (with optional Splunk restart)
 
 ## Configure License Master
 ```bash
-$ ansible-playbook -i hosts configure_licensemaster.yml
+$ ansible-playbook -i hosts configure_licensemaster.yml [ -e "splunk_restart=true" ]
 ```
 
 ## Configure Search Peer
 ```bash
-$ ansible-playbook -i hosts configure_searchpeer.yml
+$ ansible-playbook -i hosts configure_searchpeer.yml [ -e "splunk_restart=true" ]
 ```
 
 ## Configure Search Head
 ```bash
-$ ansible-playbook -i hosts configure_searchHead.yml
+$ ansible-playbook -i hosts configure_searchHead.yml [ -e "splunk_restart=true" ]
 ```
 
 ## Configure Peer Node
 ```bash
-$ ansible-playbook -i hosts configure_peernode.yml
+$ ansible-playbook -i hosts configure_peernode.yml [ -e "splunk_restart=true" ]
 ```
 
 ## Configure Master Node
 ```bash
-$ ansible-playbook -i hosts configure_masternode.yml
+$ ansible-playbook -i hosts configure_masternode.yml [ -e "splunk_restart=true" ]
 ```
 
 ## Configure Deployer
 ```bash
-$ ansible-playbook -i hosts configure_deployer.yml
+$ ansible-playbook -i hosts configure_deployer.yml [ -e "splunk_restart=true" ]
 ```
 
 ## Initial Configuration Search Head Cluster Member
 ```bash
-$ ansible-playbook -i hosts install_shcmember.yml
+$ ansible-playbook -i hosts install_shcmember.yml 
 ```
 
 ## Configure Search Head Cluster Member
 ```bash
-$ ansible-playbook -i hosts configure_shcmember.yml
+$ ansible-playbook -i hosts configure_shcmember.yml [ -e "splunk_restart=true" ]
 ```
 
 ## Configure Deployment Server
 ```bash
-$ ansible-playbook -i hosts configure_deploymentserver.yml
+$ ansible-playbook -i hosts configure_deploymentserver.yml [ -e "splunk_restart=true" ]
 ```
 
 ## Configure Distributed Management Console
 ```bash
-$ ansible-playbook -i hosts configure_dmc.yml
+$ ansible-playbook -i hosts configure_dmc.yml [ -e "splunk_restart=true" ]
 ```
 
 ## Configure Heavy Forwarder
 ```bash
-$ ansible-playbook -i hosts configure_heavyforwarder.yml
+$ ansible-playbook -i hosts configure_heavyforwarder.yml [ -e "splunk_restart=true" ]
 ```
 
 # Deploy Apps
