@@ -55,7 +55,7 @@ $ ansible-playbook -i hosts configure_masternode.yml [ -e "splunk_restart=true" 
 $ ansible-playbook -i hosts configure_deployer.yml [ -e "splunk_restart=true" ]
 ```
 
-## Initial Configuration Search Head Cluster Member
+## Initial Configuration of Search Head Cluster Member
 ```bash
 $ ansible-playbook -i hosts install_shcmember.yml 
 ```
