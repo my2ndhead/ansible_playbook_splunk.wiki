@@ -25,7 +25,7 @@ To install apps, a variable file has to be created, a role per app has to be cre
 <appname>
 * Application Name (Path name)
 
-  [apps|deployment_apps|master_apps|shcluster/apps]:
+  [apps|deployment_apps|master_apps|shcluster_apps]:
   * Installation destination
   * Note: Underscore instead of dash needed due to YAML Syntax
 
