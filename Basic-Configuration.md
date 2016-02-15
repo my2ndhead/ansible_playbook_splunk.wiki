@@ -264,7 +264,7 @@ splunk_installation:
 ## Splunk Configuration
 The Splunk Configuration definition file is stored under `group_vars/all/splunk_configuration` and has the following format:
 
-### splunk_installation.spec:
+### splunk_configuration.spec:
 ```yaml
 #########################################################
 #
@@ -275,7 +275,7 @@ The Splunk Configuration definition file is stored under `group_vars/all/splunk_
 splunk_conf_path: <path>
 * Path, where to write configuration items. Typically /opt/splunk/etc/system/local```
 ```
-### Sample splunk_installation File
+### Sample splunk_configuration File
 
 
 ```yaml
