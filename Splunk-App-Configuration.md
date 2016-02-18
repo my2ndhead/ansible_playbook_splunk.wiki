@@ -11,7 +11,7 @@ Four types of apps can be deployed:
 
 Each app can be installed on any number of app directories and can also have it's own local customizations (local directory and metadata/local.meta)
 
-To install apps, a variable file has to be created, a role per app has to be created, if the app is not already included. Also the role has to be inside the `deploy_apps.yml` playbook.
+To install apps, a variable file has to be created and a role per app has to be created, if the app is not already included. Also the role has to be inside the `deploy_apps.yml` playbook.
 
 App sources can be either from bundles (tar.gz, .spl) or a git repository.
 
