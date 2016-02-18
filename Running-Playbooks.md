@@ -86,3 +86,7 @@ $ ansible-playbook -i hosts configure_heavyforwarder.yml [ -e "splunk_restart=tr
 $ ansible-playbook -i hosts deploy_apps.yml
 ```
 
+## Deploy all apps with reload deploy-server / apply cluster-bundl / apply shcluster bundle
+```bash
+ansible-playbook -i hosts deploy_apps.yml -e "splunk_reload_deploy_server=true"  -e "splunk_apply_cluster_bundle=true" -e "splunk_apply_shcluster_bundle=true"
+```
