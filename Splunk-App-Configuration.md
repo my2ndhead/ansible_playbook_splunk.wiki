@@ -11,7 +11,15 @@ Four types of apps can be deployed:
 
 Each app can be installed on any number of app directories and can also have it's own local customizations (local directory and metadata/local.meta)
 
-To install apps, a variable file has to be created, a role per app has to be created, if the app is not already included. Also the role has to be inside the `deploy_apps.yml` playbook
+To install apps, a variable file has to be created, a role per app has to be created, if the app is not already included. Also the role has to be inside the `deploy_apps.yml` playbook.
+
+App sources can be either from bundles (tar.gz, .spl) or a git repository.
+
+Bundles are stored in the Splunk repository under apps/<appdir>/<appbundle> (e.g. /var/lib/splunk_repository/apps/Splunk_TA_windows/splunk-add-on-for-microsoft-windows_480.tgz) 
+
+Git repositories are installed directly from the installation target. Therefore the git command has to be installed and the repository has to be reachable.
+
+A new app is added by using the `add_apps.yml` playbook. See instructions below.
 
 # App Configuration (Spec):
 
@@ -40,35 +48,23 @@ To install apps, a variable file has to be created, a role per app has to be cre
     * The file that contains the app (tar.gz/spl)
     * File must reside unter splunk_repository.repository_root/<appname>/<filename>
 
+    git_repo: <url>
+    * The path to the git repository
+
+    git_version: <string>
+    * The git branch or tag
+    * Defaults to "HEAD" if unset
+
 <appname>
 ...
 ```
 
-# Roles
+# Adding Apps
+To add a new Splunk App or Add-On, a new role has to be created. Also the role has to be added to the `deploy-apps` playbook.
 
-App Roles are stored under `roles/apps/`. Also an app template is included (`app.template`).
+The easiest way to do this is to run the `add_app.yml` playbook. The script will prompt for the App Name which corresponds to the directory name of the app. Due to limitations in yaml, a valid variable name for the app has to be set (alphanumeric characters and underscores are valid).
 
-To add a role, the template can be cloned. The clone must be named according to the App installation path name. Inside the clone, the file `vars/main.yml` must be edited. The variable `app_name` must be adjusted.
-
-```yaml
----
-app_name: app.template
-```
-
-After creating the role, the role has to be added to the `deploy_apps` playbook.
-
-```yaml
-deploy_apps.yml 
-- name: Deploy Apps
-  hosts: deploymentserver:deployer:masternode:heavyforwarder
-  user: splunk
-
-  roles:
-    - apps/splunk_app_db_connect
-    - apps/Splunk_TA_windows
-    - apps/Splunk_TA_nix
-    - apps/<appname>
-``` 
+This variable name has to be then used as a reference inside the app configuration file (see spec).
 
 # Customization (local + metadata/local.meta)
 
