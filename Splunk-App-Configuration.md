@@ -15,7 +15,7 @@ To install apps, a variable file has to be created, a role per app has to be cre
 
 App sources can be either from bundles (tar.gz, .spl) or a git repository.
 
-Bundles are stored in the Splunk repository under apps/<appdir>/<appbundle> (e.g. /var/lib/splunk_repository/apps/Splunk_TA_windows/splunk-add-on-for-microsoft-windows_480.tgz) 
+Bundles are stored in the Splunk repository under `apps/<appdir>/<appbundle>` (e.g. /var/lib/splunk_repository/apps/Splunk_TA_windows/splunk-add-on-for-microsoft-windows_480.tgz) 
 
 Git repositories are installed directly from the installation target. Therefore the git command has to be installed and the repository has to be reachable.
 
