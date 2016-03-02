@@ -93,3 +93,4 @@ ansible-playbook -i hosts deploy_apps.yml \
 -e "splunk_apply_cluster_bundle=true" \
 -e "splunk_apply_shcluster_bundle=true"
 ```
+Note: deploy_apps.yml will ask for a Splunk Admin Username and Password. Leave empty if you don't use the "-e" options. 
