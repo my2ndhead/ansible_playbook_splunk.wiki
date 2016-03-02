@@ -21,6 +21,8 @@ Git repositories are installed directly from the installation target. Therefore 
 
 A new app is added by using the `add_apps.yml` playbook. See instructions below.
 
+For an app to be deployed, place appropriate variables under group_vars. Typically you create a separate variable file for each app and use the appname as the filename. See samples under README/templates.
+
 # App Configuration (Spec):
 
 ```yaml
